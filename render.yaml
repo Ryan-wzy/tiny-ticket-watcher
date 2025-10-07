@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: tiny-ticket-watcher
@@ -10,11 +11,18 @@ services:
     envVars:
       - key: APP_SECRET
         generateValue: true
+      - key: CLICKSEND_USERNAME
+        value: "TO_FILL"         # ClickSend username (email)
+      - key: CLICKSEND_API_KEY
+        value: "TO_FILL"         # ClickSend API Key
       - key: TWILIO_ACCOUNT_SID
+        value: "OPTIONAL"
       - key: TWILIO_AUTH_TOKEN
+        value: "OPTIONAL"
       - key: TWILIO_FROM
+        value: "+10000000000"
       - key: USER_AGENT
-        value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
+        value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
       - key: STORAGE_DIR
         value: storage
       - key: DIFF_THRESHOLD
