@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: tiny-ticket-watcher
+    env: python
+    plan: starter
+    buildCommand: |
+      pip install -r requirements.txt
+      python -m playwright install --with-deps chromium
+    startCommand: python app.py
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: TWILIO_ACCOUNT_SID
+      - key: TWILIO_AUTH_TOKEN
+      - key: TWILIO_FROM
+      - key: USER_AGENT
+        value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
+      - key: STORAGE_DIR
+        value: storage
+      - key: DIFF_THRESHOLD
+        value: "0.02"
